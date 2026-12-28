@@ -1,5 +1,7 @@
 # png6-data-cleaning
 
+[![ci](https://github.com/dsribalaji/png6-data-cleaning/actions/workflows/ci.yml/badge.svg)](https://github.com/dsribalaji/png6-data-cleaning/actions/workflows/ci.yml)
+
 Agentic Data Cleaning Planner — Team TITAN (NCS26GA-46), CodeStorm 2K26, problem statement PNG6 (track: Generative AI & LLM Applications). Level 2 is a working minimum viable product (MVP — the smallest version that actually works) of the deterministic core flow.
 
 An **agentic data cleaning planner** is software that takes a messy tabular dataset (rows and columns, e.g. from a spreadsheet), automatically studies its quality problems, works out the rules that would clean it, proposes a cleaning plan for a human to review, estimates how much information each step would destroy, then runs the approved plan, checks its own work with generated tests, and can undo everything it did.
