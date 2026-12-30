@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { ZodType, ZodTypeDef } from "zod";
+import type { ZodType } from "zod";
 import { IconFolderOpen, IconUpload } from "@tabler/icons-react";
 import { usePermission } from "../../../auth/permissions";
 import type { DatasetSource } from "../../../api/schema";
@@ -75,7 +75,7 @@ export function UploadDatasetModal({ isOpen, onClose }: UploadDatasetModalProps)
     () => (values, context, options) => {
       const schema = (
         source === "upload" ? uploadSchema : datasetNameSchema
-      ) as unknown as ZodType<UploadFormValues, ZodTypeDef, UploadFormValues>;
+      ) as unknown as ZodType<UploadFormValues>;
       return zodResolver(schema)(values, context, options);
     },
     [source, uploadSchema]
