@@ -47,7 +47,10 @@ export interface UploadDatasetModalProps {
  * Rendered only for roles holding `dataset.upload`; every other role sees no
  * upload affordance at all (hidden, not disabled — PRD Section 2 RBAC rule).
  */
-export function UploadDatasetModal({ isOpen, onClose }: UploadDatasetModalProps) {
+export function UploadDatasetModal({
+  isOpen,
+  onClose,
+}: UploadDatasetModalProps) {
   const shouldReduceMotion = useReducedMotion();
   const canUpload = usePermission("dataset.upload");
   const { data: uploadConfig } = useUploadConfig();
@@ -56,8 +59,11 @@ export function UploadDatasetModal({ isOpen, onClose }: UploadDatasetModalProps)
   const maxMb = uploadConfig?.maxFileSizeMb ?? DEFAULT_MAX_UPLOAD_MB;
   const allowedExtensions = uploadConfig?.allowedExtensions;
   const accept = useMemo(
-    () => (allowedExtensions && allowedExtensions.length > 0 ? allowedExtensions.join(",") : ".xlsx,.csv"),
-    [allowedExtensions]
+    () =>
+      allowedExtensions && allowedExtensions.length > 0
+        ? allowedExtensions.join(",")
+        : ".xlsx,.csv",
+    [allowedExtensions],
   );
 
   const [source, setSource] = useState<DatasetSource>("upload");
@@ -73,12 +79,15 @@ export function UploadDatasetModal({ isOpen, onClose }: UploadDatasetModalProps)
   // for that branch; both schemas share the same `name` field contract.
   const resolver = useMemo<Resolver<UploadFormValues>>(
     () => (values, context, options) => {
-      const schema = (
-        source === "upload" ? uploadSchema : datasetNameSchema
-      ) as unknown as ZodType<UploadFormValues>;
+      const schema = (source === "upload"
+        ? uploadSchema
+        : datasetNameSchema) as unknown as ZodType<
+        UploadFormValues,
+        UploadFormValues
+      >;
       return zodResolver(schema)(values, context, options);
     },
-    [source, uploadSchema]
+    [source, uploadSchema],
   );
 
   const {
@@ -234,7 +243,9 @@ export function UploadDatasetModal({ isOpen, onClose }: UploadDatasetModalProps)
               readOnly
               value={n8nPath ?? ""}
               placeholder={MSG_N8N_FOLDER_NOT_CONFIGURED}
-              leftIcon={<IconFolderOpen className="h-4 w-4" aria-hidden="true" />}
+              leftIcon={
+                <IconFolderOpen className="h-4 w-4" aria-hidden="true" />
+              }
               hint={MSG_N8N_FOLDER_HINT}
               tabIndex={-1}
             />

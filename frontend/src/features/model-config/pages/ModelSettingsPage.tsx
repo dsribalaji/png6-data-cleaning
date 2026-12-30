@@ -58,6 +58,7 @@ import {
 import {
   API_KEY_MAX,
   API_KEY_MIN,
+  ModelConfigFormInput,
   buildModelConfigSchema,
   toModelConfigPayload,
   type ModelConfigFormValues,
@@ -90,7 +91,10 @@ export function ModelSettingsPage() {
   const [saveError, setSaveError] = useState<string | null>(null);
 
   const config = configQuery.data ?? null;
-  const providers = useMemo(() => providersQuery.data ?? [], [providersQuery.data]);
+  const providers = useMemo(
+    () => providersQuery.data ?? [],
+    [providersQuery.data],
+  );
 
   const hasStoredKey = Boolean(config?.credentialLast4);
   // While Replace is open the stored key is not in play, so a new one is due.
@@ -98,7 +102,7 @@ export function ModelSettingsPage() {
 
   const schema = useMemo(
     () => buildModelConfigSchema(hasExistingKey),
-    [hasExistingKey]
+    [hasExistingKey],
   );
 
   const {
@@ -108,7 +112,7 @@ export function ModelSettingsPage() {
     reset,
     watch,
     formState: { errors },
-  } = useForm<ModelConfigFormValues>({
+  } = useForm<ModelConfigFormInput, unknown, ModelConfigFormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       provider: "",
@@ -124,7 +128,7 @@ export function ModelSettingsPage() {
 
   const modelOptions = useMemo(
     () => providers.find((option) => option.id === provider)?.models ?? [],
-    [providers, provider]
+    [providers, provider],
   );
 
   // Seed the form once the stored configuration arrives, so the administrator
@@ -156,7 +160,10 @@ export function ModelSettingsPage() {
       });
 
       if (!result.ok) {
-        setTestState({ kind: "error", message: connectionErrorMessage(result) });
+        setTestState({
+          kind: "error",
+          message: connectionErrorMessage(result),
+        });
         return false;
       }
 
@@ -224,7 +231,11 @@ export function ModelSettingsPage() {
 
   if (configQuery.isPending) {
     return (
-      <div className="space-y-5" role="status" aria-label={MSG_LOADING("model settings")}>
+      <div
+        className="space-y-5"
+        role="status"
+        aria-label={MSG_LOADING("model settings")}
+      >
         <Skeleton className="h-8 w-56 rounded" />
         <Skeleton className="h-96 w-full rounded-lg" />
       </div>
@@ -302,7 +313,10 @@ export function ModelSettingsPage() {
             <span className="block text-xs font-semibold text-[#1f2937] dark:text-[#f3f4f6]">
               {MSG_API_KEY}
               {!hasExistingKey && (
-                <span className="ml-1 font-bold text-red-500" aria-hidden="true">
+                <span
+                  className="ml-1 font-bold text-red-500"
+                  aria-hidden="true"
+                >
                   *
                 </span>
               )}
@@ -324,10 +338,15 @@ export function ModelSettingsPage() {
                           type="button"
                           onClick={() => setShowKey((current) => !current)}
                           className="rounded p-1 text-[#6c757d] hover:text-[#1f2937] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fd6321] dark:text-[#a0aec0] dark:hover:text-[#f3f4f6]"
-                          aria-label={showKey ? MSG_HIDE_PASSWORD : MSG_SHOW_PASSWORD}
+                          aria-label={
+                            showKey ? MSG_HIDE_PASSWORD : MSG_SHOW_PASSWORD
+                          }
                         >
                           {showKey ? (
-                            <IconEyeOff className="h-4 w-4" aria-hidden="true" />
+                            <IconEyeOff
+                              className="h-4 w-4"
+                              aria-hidden="true"
+                            />
                           ) : (
                             <IconEye className="h-4 w-4" aria-hidden="true" />
                           )}
@@ -353,7 +372,7 @@ export function ModelSettingsPage() {
                 <span
                   className={cx(
                     "inline-flex h-9 items-center rounded-md border border-[#d1d5db] bg-[#f8f9fa] px-3.5 font-mono text-sm text-[#495057]",
-                    "dark:border-[#374151] dark:bg-[#1a1d21] dark:text-[#cbd5e1]"
+                    "dark:border-[#374151] dark:bg-[#1a1d21] dark:text-[#cbd5e1]",
                   )}
                 >
                   •••• {config?.credentialLast4}
@@ -423,17 +442,15 @@ export function ModelSettingsPage() {
               onClick={onTestConnection}
               loading={isTesting}
               disabled={isSaving}
-              leftIcon={<IconPlugConnected className="h-4 w-4" aria-hidden="true" />}
+              leftIcon={
+                <IconPlugConnected className="h-4 w-4" aria-hidden="true" />
+              }
             >
               {isTesting ? MSG_TESTING_CONNECTION : MSG_TEST_CONNECTION}
             </Button>
 
             <Can perm="model.edit">
-              <Button
-                type="submit"
-                loading={isSaving}
-                disabled={isTesting}
-              >
+              <Button type="submit" loading={isSaving} disabled={isTesting}>
                 {MSG_SAVE}
               </Button>
             </Can>

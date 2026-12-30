@@ -30,7 +30,7 @@ const baseModelConfigSchema = z.object({
     .max(ENDPOINT_URL_MAX, MSG_ENTER_VALID_HTTPS_URL)
     .refine(
       (value) => value === "" || value.startsWith("https://"),
-      MSG_ENTER_VALID_HTTPS_URL
+      MSG_ENTER_VALID_HTTPS_URL,
     )
     .optional(),
   allowDataSharing: z.boolean().default(false),
@@ -74,6 +74,9 @@ export function buildModelConfigSchema(hasExistingKey: boolean) {
 export const modelConfigSchema = buildModelConfigSchema(false);
 
 export type ModelConfigFormValues = z.infer<typeof modelConfigSchema>;
+
+/** The form's own values: `allowDataSharing` is optional before its default. */
+export type ModelConfigFormInput = z.input<typeof modelConfigSchema>;
 
 /**
  * Turns form values into the PUT /model-config body: blank optional fields are
