@@ -74,3 +74,14 @@ line-length = 100
 "src/planner/main.py" = ["B008"]
 "src/planner/core/security.py" = ["B008"]
 "src/planner/modules/users/public.py" = ["B008"]
+
+[tool.uv]
+# Security floors for transitive dependencies. pip-audit in CI failed on the
+# versions these resolved to on 28 Dec 2026; each floor below is the first
+# release that fixes the advisories it reported.
+constraint-dependencies = [
+    "aiohttp>=3.14.4",
+    "certifi>=2026.10.18",
+    "filelock>=4.3.0",
+    "opentelemetry-api>=1.45.2",
+]
